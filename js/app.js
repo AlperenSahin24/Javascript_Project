@@ -80,26 +80,19 @@ function applyTheme(theme) {
   updateMapTiles(theme);
 }
 
-function updateMapTiles(theme) {
-  if (!map) return;
-  if (tileLayer) map.removeLayer(tileLayer);
+function updateMapTiles() {
+  if (!map || tileLayer) return;
 
-  const url =
-    theme === "dark"
-      ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-      : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-
-  tileLayer = L.tileLayer(url, {
+  tileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19,
   }).addTo(map);
 }
 
 function initMap() {
   map = L.map("map", { zoomControl: true }).setView(DEFAULT_CENTER, DEFAULT_ZOOM);
-  const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-  updateMapTiles(currentTheme);
+  updateMapTiles();
 }
 
 function populateDistricts(spaces) {
