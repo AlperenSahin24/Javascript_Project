@@ -1,0 +1,44 @@
+name: Suggest a Free Study Space
+description: Submit a new free public library, municipal study hall, or community workspace for students.
+title: "[New Space]: "
+labels: ["new-space", "community"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Space Name
+      placeholder: e.g., İBB Atatürk Kitaplığı
+    validations:
+      required: true
+  - type: input
+    id: city_district
+    attributes:
+      label: City & District
+      placeholder: e.g., Istanbul / Beşiktaş
+    validations:
+      required: true
+  - type: input
+    id: hours
+    attributes:
+      label: Opening Hours
+      placeholder: e.g., 09:00 - 22:00 (Daily)
+    validations:
+      required: true
+  - type: checkboxes
+    id: amenities
+    attributes:
+      label: Amenities
+      options:
+        - label: 100% Free Entry (Required)
+          required: true
+        - label: Free Wi-Fi
+        - label: Power Outlets at Desks
+        - label: Dedicated Quiet Zone
+        - label: Open 24/7
+  - type: textarea
+    id: notes
+    attributes:
+      label: Address, Google Maps Link & Student Tips
+      placeholder: Share the address, coordinates/Google Maps URL, and any helpful tips (membership card, crowding, transit access).
+    validations:
+      required: true
